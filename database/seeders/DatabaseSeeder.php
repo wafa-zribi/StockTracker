@@ -2,59 +2,54 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\User;
+use App\Models\Category;
+use App\Models\Product;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
-/*         // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]); */
-
-        //create admin user
+        //Create admin user
         User::create([
             'name'=>'Admin User',
             'email'=>'admin@example.com',
             'password'=>bcrypt('password'),
             'role'=>'admin',
         ]);
-        //create employee user
+
+        //  Create employee user
         User::create([
             'name'=>'Employee User',
             'email'=>'employee@example.com',
             'password'=>bcrypt('password'),
             'role'=>'employee',
         ]);
-          User::create([
-            'name'=>'Employee User',
-            'email'=>'employee@example.com',
-            'password'=>bcrypt('password'),
-            'role'=>'employee',
-        ]);
-        //create categories
-        $categories = ['handbags', 'accessories', 'cardigans'];
+
+        // Create categories
+        $categories = ['Handbags', 'Accessories', 'Cardigans'];
         foreach($categories as $category){
-            \App\Models\Category::create(['name'=>$category]);
-        };
-        //create products
-        $products=[
-            ['name'=>'crochet handbag','category_id'=>1, 'sku'=>'HB001','price'=>49.99,'stock_quantity'=>100],
-            ['name'=>'leather wallet','category_id'=>2, 'sku'=>'AC001','price'=>19.99,'stock_quantity'=>200],
-            ['name'=>'wool cardigan','category_id'=>3, 'sku'=>'CA001','price'=>59.99,'stock_quantity'=>150],
+            Category::create(['name' => $category]);
+        }
+
+        //Create products
+        $products = [
+            ['name'=>'Crochet Handbag','category_id'=>1, 'sku'=>'HB001','price'=>49.99,'quantity'=>100],
+            ['name'=>'Leather Wallet','category_id'=>2, 'sku'=>'AC001','price'=>19.99,'quantity'=>200],
+            ['name'=>'Wool Cardigan','category_id'=>3, 'sku'=>'CA001','price'=>59.99,'quantity'=>150],
         ];
         foreach($products as $product){
-            \App\Models\Product::create($product);
+            Product::create($product);
         }
+
+        //  generate random users with factory
+        User::factory()->count(10)->create();
+
+        //  generate random products with factory
+        Product::factory()->count(20)->create();
     }
 }
