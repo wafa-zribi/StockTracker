@@ -8,6 +8,10 @@ use App\Http\Controllers\ProductController;
 use Database\Seeders\DatabaseSeeder;
 
 Route::get('/', function () {
+    return redirect()->route('login');
+});
+
+Route::get('/', function () {
     return view('welcome');
 });
 

@@ -13,6 +13,7 @@ class ProductModelController extends Controller
     public function index()
     {
         //
+        return ProductModel::all();
     }
 
     /**
@@ -21,6 +22,7 @@ class ProductModelController extends Controller
     public function create()
     {
         //
+        
     }
 
     /**
