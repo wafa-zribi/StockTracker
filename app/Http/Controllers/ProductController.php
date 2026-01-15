@@ -75,7 +75,7 @@ class ProductController extends Controller
         //
         $validateData=$request->validate([
             'name'=>['bail','required','string','max:255'],
-            'description'=>['bail','required','string'],
+            'detail'=>['bail','required','string'],
             'price'=>['bail','required','numeric','min:0'],
             'sku'=>['bail','required','string','max:100','unique:products,sku,'.$product->id],
             'stock_quantity'=>['bail','required','integer','min:0'],

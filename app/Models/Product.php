@@ -15,6 +15,7 @@ class Product extends Model
         'sku',
         'price',
         'stock_quantity',
+        'detail',
     ];
     public function Category()
     {
