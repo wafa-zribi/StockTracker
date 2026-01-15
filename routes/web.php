@@ -27,8 +27,10 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function(){
     Route::get('/admin/dashboard',[AdminController::class,'index'])->name('admin.dashborad');
-    Route::resource('categories',CategoryController::class)->except(['show','create','edit']);
-    Route::resource('products',ProductController::class)->except(['show','create','edit']);
+    Route::resource('categories',CategoryController::class);
+    Route::resource('products',ProductController::class);
+    Route::post('/products/search', [ProductController::class, 'search'])->name('products.search');
+
 });
 
 require __DIR__.'/auth.php';

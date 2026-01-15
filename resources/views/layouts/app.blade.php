@@ -15,22 +15,45 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
-            @include('layouts.navigation')
+    <div class="min-h-screen flex bg-gray-100">
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r">
+            <div class="h-16 flex items-center justify-center border-b">
+                <span class="text-xl font-bold text-indigo-600">
+                    StockTracker
+                </span>
+            </div>
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
-        </div>
-    </body>
+            <nav class="mt-4 space-y-1 px-4">
+                <a href="{{ route('dashboard') }}"
+                   class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+                    Dashboard
+                </a>
+
+                <a href="{{ route('products.index') }}"
+                   class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+                    Products
+                </a>
+
+                <a href="{{ route('categories.index') }}"
+                   class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+                    Categories
+                </a>
+
+                <a href="#"
+                   class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="flex-1 p-6">
+            {{ $slot }}
+        </main>
+
+    </div>
+</body>
+
 </html>

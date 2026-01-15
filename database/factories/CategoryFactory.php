@@ -14,7 +14,7 @@ class CategoryFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    protected $model =\App\Models\CategoryModel::class;
+    protected $model = \App\Models\Category::class;
     public function definition(): array
     {
         return [

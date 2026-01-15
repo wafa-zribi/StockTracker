@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CategoryModel;
 use Illuminate\Http\Request;
 
-class CategoryModelController extends Controller
+class CategoryController extends Controller
 {
     /**
      * Display a listing of the resource.

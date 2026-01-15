@@ -8,4 +8,13 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    server: {
+        host: '0.0.0.0',
+        port: 5173,
+        hmr: {
+            host: 'stocktracker.test',
+            protocol: 'http',
+            port: 5173,
+        },
+    },
 });
